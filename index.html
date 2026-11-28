@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2457d6">
+<meta name="description" content="A personal English practice coach for speaking, pronunciation, grammar and spelling.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>My English Coach</title>
+<style>
+:root{--blue:#2457d6;--navy:#17336f;--bg:#f4f7ff;--card:#fff;--ink:#18233b;--muted:#66738c;--line:#e3e9f5;--green:#14865b;--red:#c33e50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#2457d6,#527bea);color:#fff;padding:24px 18px 22px;border-radius:0 0 26px 26px}
+header .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.95}
+h1{font-size:25px;margin:18px 0 5px}header p{margin:0;color:#e7edff;font-size:14px}
+main{max-width:720px;margin:auto;padding:17px 15px 90px}
+.section-title{font-size:18px;margin:20px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 5px 18px rgba(32,62,120,.05)}
+.tile{min-height:118px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.tile .emoji{font-size:25px}.tile strong{display:block;margin:9px 0 3px}.tile small{color:var(--muted);line-height:1.35}
+.panel{margin-top:12px}.hidden{display:none!important}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--blue);color:white;font-weight:650;font-size:14px;cursor:pointer}
+button.secondary{background:#edf2ff;color:var(--navy)}button.light{background:#f2f5fb;color:#33415e}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;padding:13px;border:1px solid #d8e0ef;border-radius:12px;font:inherit;color:var(--ink);background:#fff;margin:7px 0 10px}
+textarea{min-height:95px;resize:vertical}
+label{font-size:13px;font-weight:650;color:#3d4b67}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row button{flex:1}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.result{padding:13px;border-radius:13px;background:#f2f6ff;margin-top:12px;line-height:1.55}
+.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#63708a;padding:7px 9px;font-size:11px;flex:1}
+nav button.active{color:var(--blue);background:#eff3ff}
+.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.word{font-size:25px;font-weight:750;color:var(--navy);margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:24px 0}
+@media(min-width:600px){main{padding-top:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:145px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span>YOUR DAILY ENGLISH PARTNER</span><span>🌟 My Coach</span></div>
+ <h1>My English Coach</h1>
+ <p>Speak confidently. Write correctly. Improve every day.</p>
+</header>
+<main>
+ <section id="home">
+  <h2 class="section-title">What would you like to practise?</h2>
+  <div class="grid">
+   <button class="tile" onclick="show('speaking')"><span class="emoji">🎙️</span><strong>Speaking</strong><small>Speak and practise sentences</small></button>
+   <button class="tile" onclick="show('pronunciation')"><span class="emoji">🔊</span><strong>Pronunciation</strong><small>Listen, repeat and practise</small></button>
+   <button class="tile" onclick="show('grammar')"><span class="emoji">📘</span><strong>Grammar</strong><small>Improve sentence formation</small></button>
+   <button class="tile" onclick="show('spelling')"><span class="emoji">✍️</span><strong>Spelling</strong><small>Check common spelling errors</small></button>
+  </div>
+  <h2 class="section-title">Daily learning</h2>
+  <div class="grid">
+   <button class="tile" onclick="show('vocabulary')"><span class="emoji">📚</span><strong>Vocabulary</strong><small>Learn a new word</small></button>
+   <button class="tile" onclick="show('progress')"><span class="emoji">📈</span><strong>My progress</strong><small>See your practice activity</small></button>
+  </div>
+  <div class="panel"><strong>Today's reminder</strong><p class="muted">Practise a little every day. Mistakes are a normal part of learning.</p></div>
+ </section>
+
+ <section id="speaking" class="hidden">
+  <h2 class="section-title">🎙️ Speaking practice</h2>
+  <div class="panel">
+   <p class="muted">Tap the microphone, say one sentence, then stop. Your browser must support speech recognition and have microphone permission.</p>
+   <label>Your spoken sentence</label><textarea id="speechText" placeholder="Your recognised words will appear here. You can also type a sentence."></textarea>
+   <div class="row"><button id="listenBtn" onclick="startListening('speechText')">🎙️ Start speaking</button><button class="secondary" onclick="checkText('speechText','speechResult')">Check sentence</button></div>
+   <div id="speechResult"></div>
+   <p class="muted">Note: speech recognition converts voice to text; it does not reliably score accent or every pronunciation sound.</p>
+  </div>
+  <div class="panel"><strong>Conversation prompt</strong><p id="promptText">Tell me about your daily routine.</p><button class="secondary" onclick="nextPrompt()">New question</button></div>
+ </section>
+
+ <section id="pronunciation" class="hidden">
+  <h2 class="section-title">🔊 Pronunciation practice</h2>
+  <div class="panel">
+   <p class="muted">Enter a word or sentence. Your phone will read it aloud. Listen and repeat.</p>
+   <label>Word or sentence</label><input id="pronText" value="communication" placeholder="Type a word">
+   <div class="row"><button onclick="speakText('pronText')">🔊 Listen</button><button class="secondary" onclick="startListening('pronHeard')">🎙️ Say it</button></div>
+   <label>What you said (speech recognition)</label><textarea id="pronHeard" placeholder="Your recognised speech appears here."></textarea>
+   <div id="pronResult" class="result muted">Compare the recognised words with the target. This is a basic practice aid, not a phonetic pronunciation score.</div>
+   <button class="secondary" onclick="comparePronunciation()">Compare words</button>
+  </div>
+ </section>
+
+ <section id="grammar" class="hidden">
+  <h2 class="section-title">📘 Grammar practice</h2>
+  <div class="panel">
+   <p class="muted">Type one sentence. The built-in checker catches a few common beginner mistakes and explains possible corrections.</p>
+   <label>Your sentence</label><textarea id="grammarText" placeholder="Example: Yesterday I go to college."></textarea>
+   <button onclick="checkText('grammarText','grammarResult')">Check my grammar</button>
+   <div id="grammarResult"></div>
+  </div>
+ </section>
+
+ <section id="spelling" class="hidden">
+  <h2 class="section-title">✍️ Spelling practice</h2>
+  <div class="panel">
+   <p class="muted">Check common spelling mistakes. This starter checker uses a small built-in list, not a complete dictionary.</p>
+   <label>Your sentence or words</label><textarea id="spellingText" placeholder="Example: I recieved a mesage."></textarea>
+   <button onclick="checkSpelling()">Check spelling</button>
+   <div id="spellingResult"></div>
+  </div>
+ </section>
+
+ <section id="vocabulary" class="hidden">
+  <h2 class="section-title">📚 Daily vocabulary</h2>
+  <div class="panel">
+   <div class="muted">WORD OF THE DAY</div><div class="word" id="vocabWord">Confident</div>
+   <p id="vocabMeaning">Feeling sure about your ability.</p>
+   <p class="muted" id="vocabExample">Example: I feel confident when I practise speaking.</p>
+   <div class="row"><button onclick="speakVocab()">🔊 Hear word</button><button class="secondary" onclick="nextWord()">Next word</button></div>
+  </div>
+ </section>
+
+ <section id="progress" class="hidden">
+  <h2 class="section-title">📈 My progress</h2>
+  <div class="panel">
+   <div class="stat"><span>Practice checks completed</span><strong id="checks">0</strong></div>
+   <div class="stat"><span>Speaking attempts</span><strong id="speaks">0</strong></div>
+   <div class="stat"><span>Words checked</span><strong id="words">0</strong></div>
+   <p class="muted">Your activity is stored on this device. It is not sent to a teacher or online account.</p>
+   <button class="secondary" onclick="resetProgress()">Reset progress</button>
+  </div>
+ </section>
+ <footer>My English Coach · Starter edition · Keep practising 🌱</footer>
+</main>
+<nav>
+ <button class="active" onclick="show('home',this)">🏠<br>Home</button>
+ <button onclick="show('speaking',this)">🎙️<br>Speak</button>
+ <button onclick="show('grammar',this)">📘<br>Grammar</button>
+ <button onclick="show('spelling',this)">✍️<br>Spelling</button>
+ <button onclick="show('progress',this)">📈<br>Progress</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('mec-progress')||'{"checks":0,"speaks":0,"words":0}');
+function save(){localStorage.setItem('mec-progress',JSON.stringify(data));updateStats()}
+function updateStats(){$('checks').textContent=data.checks;$('speaks').textContent=data.speaks;$('words').textContent=data.words}
+function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let map={home:0,speaking:1,grammar:2,spelling:3,progress:4};document.querySelectorAll('nav button')[map[id]??0].classList.add('active')}updateStats();window.scrollTo(0,0)}
+const corrections=[
+ [/\\b(i)\\s+am\\s+go(ing)?\\s+to\\b/gi,'I am going to','Use “am going” for an action happening now or soon.'],
+ [/\\byesterday\\s+i\\s+go\\b/gi,'Yesterday I went','Use the past form “went” with yesterday.'],
+ [/\\bi\\s+didn'?t\\s+went\\b/gi,"I didn't go",'After “didn’t”, use the base verb “go”.'],
+ [/\\bhe\\s+go\\s+to\\b/gi,'He goes to','With he/she/it in the simple present, add -s or -es.'],
+ [/\\bshe\\s+go\\s+to\\b/gi,'She goes to','With he/she/it in the simple present, add -s or -es.'],
+ [/\\bi\\s+has\\b/gi,'I have','Use “have” with I.'],
+ [/\\bhe\\s+have\\b/gi,'He has','Use “has” with he/she/it.'],
+ [/\\bshe\\s+have\\b/gi,'She has','Use “has” with he/she/it.'],
+ [/\\bmore better\\b/gi,'better','“Better” already means more good; do not add “more”.'],
+ [/\\bdiscuss about\\b/gi,'discuss','“Discuss” does not need “about” before its object.']
+];
+const spelling={"recieve":"receive","recieved":"received","adress":"address","becouse":"because","definately":"definitely","seperate":"separate"," goverment":" government","enviroment":"environment"," mesage":" message"," thier":" their"," freind":"friend"," tommorow":"tomorrow"," langauge":"language"," comming":"coming"," writting":"writing"," studing":"studying"};
+function fixSentence(s){let out=s,notes=[];corrections.forEach(([re,rep,note])=>{if(re.test(out)){out=out.replace(re,rep);notes.push(note)}re.lastIndex=0});return {out,notes}}
+function checkText(input,result){let s=$(input).value.trim();if(!s){$(result).innerHTML='<div class="result">Please enter or speak a sentence first.</div>';return}let r=fixSentence(s);let spell=fixSpellingString(r.out);let final=spell.out;data.checks++;data.words+=s.split(/\s+/).length;save();let html='<div class="result">'+(final===s?'<span class="good">Good start!</span> No issue was found by this basic checker.':'<span class="bad">Suggested correction</span><br><strong>'+escapeHtml(final)+'</strong>');if(r.notes.length)html+='<p class="muted">'+r.notes.map(escapeHtml).join('<br>')+'</p>';if(spell.notes.length)html+='<p class="muted">Spelling: '+spell.notes.map(escapeHtml).join(', ')+'</p>';html+='<p class="muted">This is a simple offline starter checker. It may miss errors or suggest an imperfect correction.</p></div>'+(final!==s?'<button class="secondary" onclick="repeatCorrected('+JSON.stringify(final).replace(/</g,'\\u003c')+')">🔊 Hear corrected sentence</button>':'');$(result).innerHTML=html}
+function fixSpellingString(s){let out=s,notes=[];Object.keys(spelling).forEach(w=>{let key=w.trim();let re=new RegExp('\\b'+key+'\\b','gi');if(re.test(out)){out=out.replace(re,spelling[w].trim());notes.push(key+' → '+spelling[w].trim())}});return {out,notes}}
+function checkSpelling(){let s=$('spellingText').value.trim();if(!s){$('spellingResult').innerHTML='<div class="result">Enter some words first.</div>';return}let r=fixSpellingString(s);data.checks++;data.words+=s.split(/\s+/).length;save();$('spellingResult').innerHTML='<div class="result">'+(r.notes.length?'<span class="bad">Possible corrections</span><br>'+r.notes.map(escapeHtml).join('<br>'):'<span class="good">No words from our common-error list were found.</span>')+'<hr><strong>Text:</strong><br>'+escapeHtml(r.out)+'<p class="muted">This starter list is limited and cannot check every English word.</p></div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function repeatCorrected(s){let u=new SpeechSynthesisUtterance(s);u.lang='en-IN';speechSynthesis.speak(u)}
+function speakText(id){let s=$(id).value.trim();if(!s)return alert('Enter a word or sentence first.');repeatCorrected(s)}
+function speakVocab(){repeatCorrected(vocab[index].word)}
+function startListening(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Speech recognition is not supported in this browser. Try Google Chrome and check microphone permission.');return}let rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.maxAlternatives=1;rec.onstart=()=>{if(id==='speechText')$('listenBtn').textContent='Listening…'};rec.onresult=e=>{$(id).value=e.results[0][0].transcript;if(id==='speechText'){data.speaks++;save()}};rec.onerror=e=>alert('Microphone/speech recognition issue: '+e.error);rec.onend=()=>{$('listenBtn').textContent='🎙️ Start speaking'};rec.start()}
+function comparePronunciation(){let target=$('pronText').value.trim().toLowerCase().replace(/[^\w\s]/g,'');let said=$('pronHeard').value.trim().toLowerCase().replace(/[^\w\s]/g,'');$('pronResult').textContent=said?(target===said?'The recognised text matches the target. Great practice!':'Target: '+target+' · Recognised: '+said+'. Try listening and repeating slowly.'):'Say the word first.';data.checks++;save()}
+const prompts=['Tell me about your daily routine.','What did you learn today?','Describe your favourite book or movie.','What are your plans for this weekend?','Talk about a person who inspires you.'];
+let pi=0;function nextPrompt(){pi=(pi+1)%prompts.length;$('promptText').textContent=prompts[pi]}
+const vocab=[{word:'Confident',meaning:'Feeling sure about your ability.',example:'I feel confident when I practise speaking.'},{word:'Improve',meaning:'To become better at something.',example:'I want to improve my English every day.'},{word:'Explain',meaning:'To make an idea clear or easy to understand.',example:'Please explain this grammar rule.'},{word:'Polite',meaning:'Showing respect and good manners.',example:'Use polite words when you speak.'},{word:'Opportunity',meaning:'A chance to do something.',example:'This competition is a good opportunity.'}];let index=0;
+function nextWord(){index=(index+1)%vocab.length;$('vocabWord').textContent=vocab[index].word;$('vocabMeaning').textContent=vocab[index].meaning;$('vocabExample').textContent='Example: '+vocab[index].example}
+function resetProgress(){if(confirm('Reset your practice totals on this device?')){data={checks:0,speaks:0,words:0};save()}}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+updateStats();
+</script>
+</body></html>

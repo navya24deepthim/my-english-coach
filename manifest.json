@@ -1,0 +1,9 @@
+{
+  "name": "My English Coach",
+  "short_name": "English Coach",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7ff",
+  "theme_color": "#2457d6",
+  "description": "Practise speaking, pronunciation, grammar and spelling."
+}
